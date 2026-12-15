@@ -11,8 +11,11 @@ onSectionsLoaded(function () {
     "REST API & Firebase builder",
   ];
 
-  const el = document.getElementById("typing-text");
-  if (!el) return;
+  // Every element with data-typing shows the same rotating words
+  // (the desktop line and the phone cover both use it)
+  const els = Array.from(document.querySelectorAll("[data-typing]"));
+  if (!els.length) return;
+  const el = { set textContent(v) { els.forEach(function (e) { e.textContent = v; }); } };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (reduce) {

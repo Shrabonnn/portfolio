@@ -2,6 +2,8 @@
 .hero { padding-block: clamp(48px, 9vw, 96px) clamp(32px, 5vw, 56px); overflow: hidden; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
 
+.hero__cover { display: none; }
+
 .hero__chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
 .hero__chip {
   display: inline-flex; align-items: center; gap: 8px;
@@ -70,6 +72,7 @@
 .sections-ready .hero__text > :nth-child(3) { animation-delay: .16s; }
 .sections-ready .hero__text > :nth-child(4) { animation-delay: .24s; }
 .sections-ready .hero__text > :nth-child(5) { animation-delay: .32s; }
+.sections-ready .hero__text > :nth-child(6) { animation-delay: .4s; }
 .sections-ready .hero__device { animation: hero-rise .9s .2s var(--ease) forwards; }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
@@ -95,4 +98,57 @@
   .hero__bio { margin-bottom: 22px; font-size: .98rem; }
   .hero__chips { margin-bottom: 18px; }
   .hero__scroll { margin-top: 24px; }
+}
+
+/* =====================================================================
+   PHONES: cover-style hero. The photo fills the top with the name over
+   it; location sits on the photo, then the intro and buttons below.
+   ===================================================================== */
+@media (max-width: 640px) {
+  /* The desktop chips, headline and role line move onto the cover */
+  .hero__chips, .hero__title, .hero__text > .hero__role { display: none; }
+  .hero__text { text-align: center; }
+
+  .hero__cover {
+    display: block; position: relative; isolation: isolate;
+    height: min(118vw, 470px); margin-bottom: 22px;
+    border-radius: 28px; overflow: hidden;
+    box-shadow: 0 24px 48px -28px rgba(10, 20, 15, .6);
+  }
+  .hero__cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+  /* Dark fade at the bottom so the white text is always readable */
+  .hero__cover::after {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(6, 14, 10, 0) 42%, rgba(6, 14, 10, .55) 68%, rgba(6, 14, 10, .9) 100%);
+  }
+
+  .hero__cover-chip {
+    position: absolute; z-index: 2; top: 14px; left: 14px;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .92); color: #14201B;
+    font-size: .76rem; font-weight: 700;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .hero__cover-text { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 20px; color: #FFFFFF; text-align: center; }
+  .hero__cover-status {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28);
+    font-size: .76rem; font-weight: 700;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .hero__pulse--live { background: #3DDC84; }
+  .hero__cover-name { font: 700 clamp(1.6rem, 8vw, 1.95rem)/1.06 var(--font-display); letter-spacing: -0.03em; margin-bottom: 6px; text-wrap: balance; }
+  .hero__cover-role { font-size: .95rem; font-weight: 600; color: rgba(255, 255, 255, .88); min-height: 1.5em; }
+  .hero__cover-role .typing { color: #FFFFFF; }
+  .hero__cover-role .typing__caret { background: #3DDC84; }
+
+  .hero__bio { margin: 0 auto 20px; max-width: 34ch; font-size: .95rem; }
+  .hero__cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero__cta .btn { padding: 0 12px; }
+}
+/* Very small phones: stack the two buttons */
+@media (max-width: 380px) {
+  .hero__cta { grid-template-columns: 1fr; }
 }
