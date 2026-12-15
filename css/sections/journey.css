@@ -34,3 +34,20 @@
 .journey__points { display: grid; gap: 8px; margin-top: 4px; color: var(--muted); max-width: 70ch; }
 .journey__points li { position: relative; padding-left: 18px; }
 .journey__points li::before { content: ""; position: absolute; left: 0; top: .65em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+/* Phones: tighter cards */
+@media (max-width: 640px) {
+  .journey__list { gap: 12px; }
+  .journey__item { padding: 16px; gap: 2px; }
+  .journey__period { font-size: .85rem; }
+  .journey__type { margin-bottom: 6px; }
+  .journey__desc, .journey__points { font-size: .9rem; }
+  .journey__points { gap: 6px; }
+  .journey__cta { padding: 14px 16px; margin-top: 16px; }
+  .journey__cta p { font-size: 1rem; }
+}
+
+/* Phones: show the three key points of the latest role; the rest are in the CV */
+@media (max-width: 640px) {
+  .journey__points li:nth-child(n+4) { display: none; }
+}

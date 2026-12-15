@@ -45,3 +45,21 @@
 
 @media (max-width: 1000px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px)  { .certs { grid-template-columns: 1fr; } }
+
+/* Phones: certificates become a sideways swipe row */
+@media (max-width: 640px) {
+  .certs {
+    display: flex; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-right: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px 0;
+    scrollbar-width: none;
+  }
+  .certs::-webkit-scrollbar { display: none; }
+  .cert { flex: 0 0 80%; scroll-snap-align: start; }
+  .cert:hover { transform: none; }
+  .cert__open { padding: 8px; }
+  .cert__zoom { opacity: 1; transform: none; right: 14px; bottom: 14px; width: 32px; height: 32px; }
+  .cert__body { padding: 12px 14px 14px; }
+  .cert__title { font-size: 1rem; }
+  .cert__note { display: none; }
+}

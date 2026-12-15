@@ -77,3 +77,29 @@
   .featured__shots { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; }
   .featured__shots li { scroll-snap-align: start; }
 }
+
+/* Phones: projects become a sideways swipe row, cards get shorter */
+@media (max-width: 640px) {
+  .featured__points { display: none; }
+  .featured__body { gap: 14px; padding: 16px; }
+  .featured__stats dt { font-size: 1.15rem; }
+  .featured__desc { font-size: .93rem; }
+  .featured__shots { grid-template-columns: repeat(3, 44%); padding: 14px; }
+  .featured__shots img { max-height: 300px; border-radius: 12px; }
+
+  .work__grid {
+    display: flex; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-right: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px 0;
+    scrollbar-width: none;
+  }
+  .work__grid::-webkit-scrollbar { display: none; }
+  .project { flex: 0 0 84%; scroll-snap-align: start; }
+  .project:hover { transform: none; }
+  .project__media { aspect-ratio: 16 / 8; }
+  .project__body { padding: 14px 16px 16px; gap: 8px; }
+  .project__head h3 { font-size: 1.15rem; }
+  .project__desc { font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .work__filters { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scrollbar-width: none; }
+  .work__filter { flex: none; }
+}

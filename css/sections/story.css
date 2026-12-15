@@ -35,3 +35,26 @@
   .story__values { grid-template-columns: 1fr; }
   .story__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Phones: compact profile card (small round photo beside the name) */
+@media (max-width: 640px) {
+  .story__card {
+    display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px;
+    padding: 16px; max-width: none;
+  }
+  .story__photo { grid-row: span 2; width: 76px; height: 76px; margin: 0; border-radius: 50%; }
+  .story__name { align-self: end; font-size: 1.05rem; }
+  .story__class { align-self: start; margin: 2px 0 0; font-size: .82rem; }
+  .story__stats { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .story__stats li { flex-direction: column-reverse; align-items: flex-start; gap: 0; padding: 10px 12px; border: 0; border-radius: 12px; background: var(--soft); font-size: .8rem; }
+  .story__note { grid-column: 1 / -1; }
+  .story__lead { font-size: 1.05rem; }
+  .story__body { font-size: .95rem; }
+  .story__values { gap: 8px; margin-top: 20px; margin-bottom: 20px; }
+  .story__value { padding: 12px 14px; }
+}
+
+/* Phones: the second paragraph repeats the Journey chapter, so skip it */
+@media (max-width: 640px) {
+  .story__body + .story__body { display: none; }
+}

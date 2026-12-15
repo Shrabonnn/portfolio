@@ -34,3 +34,10 @@
   .toolkit__tab { scroll-snap-align: start; }
 }
 
+
+@media (max-width: 640px) {
+  .toolkit__tab { padding: 12px 14px; }
+  .toolkit__panel { padding: 16px; }
+  .toolkit__intro { font-size: .92rem; margin-bottom: 12px; }
+  .toolkit__chips li { padding: 6px 11px; font-size: .85rem; }
+}

@@ -51,3 +51,9 @@
 @media (max-width: 900px) {
   .contact__box { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 640px) {
+  .contact__box { padding: 20px 16px; border-radius: 22px; gap: 24px; }
+  .contact__form { padding: 16px; }
+  .contact__lead { margin-bottom: 18px; font-size: 1rem; }
+}
