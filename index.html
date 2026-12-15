@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============ SEO: replace with your own details ============ -->
+  <title>Taufiqul Islam Shrabon | Flutter Developer</title>
+  <meta name="description" content="Taufiqul Islam Shrabon is a Flutter developer in Dhaka, Bangladesh, building production mobile apps with MVVM, Provider, REST APIs and Firebase." />
+  <meta name="author" content="Taufiqul Islam Shrabon" />
+  <!-- After deploying, replace your-domain.com with your real address (e.g. shrabon.vercel.app) -->
+  <link rel="canonical" href="https://your-domain.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Taufiqul Islam Shrabon | Flutter Developer" />
+  <meta property="og:description" content="Flutter developer who built Storio, a multi-tenant school admin app with 150+ screens and 250+ test files." />
+  <meta property="og:url" content="https://your-domain.com/" />
+  <meta property="og:image" content="https://your-domain.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#F3F6F4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E1512" media="(prefers-color-scheme: dark)" />
+
+  <!-- Apply the saved / system theme before anything paints (no flicker) -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Global styles -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/trail.css" />
+  <!-- One stylesheet per section -->
+  <link rel="stylesheet" href="css/sections/navbar.css" />
+  <link rel="stylesheet" href="css/sections/hero.css" />
+  <link rel="stylesheet" href="css/sections/story.css" />
+  <link rel="stylesheet" href="css/sections/journey.css" />
+  <link rel="stylesheet" href="css/sections/work.css" />
+  <link rel="stylesheet" href="css/sections/toolkit.css" />
+  <link rel="stylesheet" href="css/sections/certificates.css" />
+  <link rel="stylesheet" href="css/sections/contact.css" />
+  <link rel="stylesheet" href="css/sections/footer.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!--
+    Each section lives in its own file inside /sections.
+    js/include.js loads them into the placeholders below.
+    To edit a section, open its file: e.g. sections/work.html
+  -->
+  <div data-include="sections/navbar.html"></div>
+
+  <main id="main">
+    <div data-include="sections/hero.html"></div>
+
+    <!-- The trail runs down the left side of every chapter inside this wrapper -->
+    <div class="trail-wrap" id="trail-wrap">
+      <svg class="trail" id="trail" aria-hidden="true" focusable="false">
+        <path class="trail__base" id="trail-base" />
+        <path class="trail__line" id="trail-line" />
+      </svg>
+      <div class="trail__rider" id="trail-rider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" /></svg>
+      </div>
+
+      <div data-include="sections/story.html"></div>
+      <div data-include="sections/journey.html"></div>
+      <div data-include="sections/work.html"></div>
+      <div data-include="sections/toolkit.html"></div>
+      <div data-include="sections/certificates.html"></div>
+      <div data-include="sections/contact.html"></div>
+    </div>
+  </main>
+
+  <div data-include="sections/footer.html"></div>
+
+  <noscript><p class="noscript">This site needs JavaScript to load its sections.</p></noscript>
+
+  <!-- Loader first, then one script per feature -->
+  <script src="js/include.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/trail.js"></script>
+  <script src="js/reveal.js"></script>
+  <script src="js/work.js"></script>
+  <script src="js/toolkit.js"></script>
+  <script src="js/certificates.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+/* =====================================================================
+   base.css: theme colors, reset, layout helpers, buttons, reveal.
+   Change the colors of the whole site here.
+   ===================================================================== */
+
+/* ---------- Theme tokens ---------- */
+:root {
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --nav-h: 72px;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+[data-theme="light"] {
+  --bg: #F3F6F4;
+  --surface: #FFFFFF;
+  --ink: #14201B;
+  --muted: #4E5D56;        /* 6.6:1 on --bg */
+  --line: #D3DCD7;
+  --accent: #1A7F52;       /* 4.9:1 on white */
+  --accent-hover: #146A44;
+  --accent-ink: #FFFFFF;
+  --soft: #E3EEE8;
+  --glass: rgba(243, 246, 244, .82);
+  --shadow: 0 1px 2px rgba(20, 32, 27, .05), 0 18px 40px -22px rgba(20, 32, 27, .25);
+  --danger: #B3261E;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0E1512;
+  --surface: #16211C;
+  --ink: #E4EEE9;
+  --muted: #97A8A0;        /* 7.4:1 on --bg */
+  --line: #26352E;
+  --accent: #5CD69B;
+  --accent-hover: #7EE2B1;
+  --accent-ink: #06140D;
+  --soft: #1C2B24;
+  --glass: rgba(14, 21, 18, .8);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -22px rgba(0, 0, 0, .7);
+  --danger: #FF9C94;
+  color-scheme: dark;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 8px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* Smooth colour change when switching theme (turned on after first paint) */
+html.theme-ready body,
+html.theme-ready .card,
+html.theme-ready .nav { transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
+
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: break-word; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+
+/* ---------- Helpers ---------- */
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  padding: .6rem 1rem; border-radius: var(--radius-sm);
+  background: var(--accent); color: var(--accent-ink); font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+/* Chapter heading used by every trail section */
+.chapter { position: relative; padding-block: clamp(56px, 8vw, 88px); }
+.chapter__label { font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.chapter__title { font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -0.03em; margin-bottom: clamp(24px, 3vw, 36px); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 50px; padding: 0 24px;
+  border-radius: 14px; border: 1px solid transparent;
+  font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: transform .2s var(--ease), background-color .2s, border-color .2s, color .2s, box-shadow .2s;
+}
+.btn--primary { background: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 12px 24px -12px var(--accent); }
+.btn--ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.btn--ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.btn--small { min-height: 42px; padding: 0 16px; font-size: .9rem; border-radius: 12px; }
+.btn:disabled { opacity: .6; cursor: progress; transform: none; }
+
+/* ---------- Scroll reveal (only when JS is on, so nothing stays hidden) ---------- */
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+.include-error, .noscript {
+  margin: 16px var(--gutter); padding: 16px; border-radius: var(--radius-sm);
+  border: 1px dashed var(--danger); color: var(--danger); font-weight: 600;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}

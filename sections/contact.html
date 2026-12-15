@@ -1,0 +1,54 @@
+<!-- ===================== CHAPTER 06: CONTACT ===================== -->
+<section class="chapter contact" id="contact" aria-labelledby="contact-title">
+  <span class="chapter__dot" aria-hidden="true"></span>
+  <p class="chapter__label reveal">Chapter 06</p>
+
+  <div class="contact__box reveal">
+    <div class="contact__intro">
+      <h2 class="contact__title" id="contact-title">End of the trail. Start of your app?</h2>
+      <p class="contact__lead">I'm looking for Flutter developer roles and freelance app projects. Send a message and I'll reply within two working days.</p>
+
+      <div class="contact__email-row">
+        <a href="mailto:shrabonewmc009@gmail.com" class="contact__email" id="contact-email">shrabonewmc009@gmail.com</a>
+        <button type="button" class="contact__copy" id="copy-email" data-email="shrabonewmc009@gmail.com">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+          <span>Copy email</span>
+        </button>
+      </div>
+
+      <ul class="contact__social" aria-label="Social links">
+        <li><a href="tel:+8801796804026">+880 1796-804026</a></li>
+        <li><a href="https://github.com/Shrabonnn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/md-taufiqul-islam-shrabon" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="assets/Taufiqul-Islam-Shrabon-CV.pdf" download>CV (PDF)</a></li>
+      </ul>
+    </div>
+
+    <!--
+      Contact form. To receive messages by email, create a free form at
+      https://formspree.io and paste its URL into data-endpoint below.
+      Until then, sending opens the visitor's email app instead.
+    -->
+    <form class="contact__form" id="contact-form" data-endpoint="" data-email="shrabonewmc009@gmail.com" novalidate>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error" />
+        <p class="field__error" id="f-name-error"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error" />
+        <p class="field__error" id="f-email-error"></p>
+      </div>
+      <div class="field">
+        <label for="f-message">Message</label>
+        <textarea id="f-message" name="message" rows="5" required aria-describedby="f-message-error"></textarea>
+        <p class="field__error" id="f-message-error"></p>
+      </div>
+      <!-- Hidden from people; spam bots fill it in -->
+      <input class="field__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit" class="btn btn--primary contact__submit">Send message</button>
+      <p class="contact__status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

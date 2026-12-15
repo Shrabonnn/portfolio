@@ -1,0 +1,61 @@
+/* =====================================================================
+   trail.css: the winding line down the left side, the chapter dots
+   and the little phone that rides along the trail.
+   --trail-x is where the line runs; --trail-space is the room left for it.
+   ===================================================================== */
+.trail-wrap {
+  --trail-space: clamp(48px, 9vw, 130px);
+  --trail-x: clamp(22px, 4.5vw, 70px);
+  position: relative;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  padding-left: var(--trail-space);
+}
+
+.trail {
+  position: absolute;
+  top: 0;
+  left: calc(var(--trail-x) - 20px);
+  width: 40px;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.trail path { fill: none; stroke-width: 4; stroke-linecap: round; }
+.trail__base { stroke: var(--line); stroke-dasharray: 2 12; }
+.trail__line { stroke: var(--accent); }
+
+/* Phone icon that follows the end of the drawn line */
+.trail__rider {
+  position: absolute; top: 0; left: 0; z-index: 2;
+  width: 32px; height: 32px; margin: -16px 0 0 -16px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 0 0 6px var(--bg);
+  opacity: 0;
+  transition: opacity .3s;
+  will-change: transform;
+}
+.trail__rider.is-on { opacity: 1; }
+
+/* Dot that marks each chapter on the trail */
+.chapter__dot {
+  position: absolute;
+  top: calc(clamp(56px, 8vw, 88px) + 2px);
+  left: calc(var(--trail-x) - var(--trail-space) - 14px);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 4px solid var(--line);
+  box-shadow: 0 0 0 6px var(--bg);
+  transition: background-color .4s, border-color .4s, transform .4s var(--ease);
+  transform: scale(.75);
+}
+.chapter.is-reached .chapter__dot { background: var(--accent); border-color: var(--accent); transform: scale(1); }
+
+@media (max-width: 600px) {
+  .trail path { stroke-width: 3; }
+  .chapter__dot { width: 22px; height: 22px; left: calc(var(--trail-x) - var(--trail-space) - 11px); border-width: 3px; }
+  .trail__rider { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 8px; }
+}

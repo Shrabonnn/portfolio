@@ -1,0 +1,55 @@
+<!-- ===================== CHAPTER 04: THE TOOLKIT ===================== -->
+<section class="chapter toolkit" id="toolkit" aria-labelledby="toolkit-title">
+  <span class="chapter__dot" aria-hidden="true"></span>
+  <p class="chapter__label reveal">Chapter 04</p>
+  <h2 class="chapter__title reveal" id="toolkit-title">The toolkit</h2>
+
+  <div class="toolkit__layout reveal">
+    <!-- Tabs (keyboard: arrow keys move between tabs) -->
+    <div class="toolkit__tabs" role="tablist" aria-label="Skill groups">
+      <button type="button" class="toolkit__tab" role="tab" id="tab-mobile" aria-controls="panel-mobile" aria-selected="true">
+        <span class="toolkit__tab-title">Mobile and architecture</span>
+        <span class="toolkit__tab-sub">How I structure apps</span>
+      </button>
+      <button type="button" class="toolkit__tab" role="tab" id="tab-backend" aria-controls="panel-backend" aria-selected="false" tabindex="-1">
+        <span class="toolkit__tab-title">Backend and data</span>
+        <span class="toolkit__tab-sub">APIs, auth and storage</span>
+      </button>
+      <button type="button" class="toolkit__tab" role="tab" id="tab-testing" aria-controls="panel-testing" aria-selected="false" tabindex="-1">
+        <span class="toolkit__tab-title">Testing and delivery</span>
+        <span class="toolkit__tab-sub">Quality and releases</span>
+      </button>
+      <button type="button" class="toolkit__tab" role="tab" id="tab-integrations" aria-controls="panel-integrations" aria-selected="false" tabindex="-1">
+        <span class="toolkit__tab-title">Integrations</span>
+        <span class="toolkit__tab-sub">Payments, media, charts</span>
+      </button>
+    </div>
+
+    <div class="toolkit__panel card" role="tabpanel" id="panel-mobile" aria-labelledby="tab-mobile">
+      <p class="toolkit__intro">Flutter is my main tool. I organise apps with MVVM and a repository layer so screens stay simple and logic stays testable.</p>
+      <ul class="toolkit__chips">
+        <li class="is-core">Flutter</li><li class="is-core">Dart</li><li>Android</li><li class="is-core">MVVM</li><li>Repository pattern</li><li class="is-core">Provider</li><li>GetX</li><li>Responsive UI</li><li>ThemeExtension theming</li>
+      </ul>
+    </div>
+    <div class="toolkit__panel card" role="tabpanel" id="panel-backend" aria-labelledby="tab-backend" hidden>
+      <p class="toolkit__intro">I connect apps to REST backends and Firebase, with secure token handling and offline-aware networking.</p>
+      <ul class="toolkit__chips">
+        <li class="is-core">REST APIs</li><li>JSON</li><li class="is-core">JWT authentication</li><li class="is-core">Firebase Auth</li><li>Cloud Firestore</li><li>Firebase Cloud Messaging</li><li>Secure Storage</li><li>Postman</li>
+      </ul>
+    </div>
+    <div class="toolkit__panel card" role="tabpanel" id="panel-testing" aria-labelledby="tab-testing" hidden>
+      <p class="toolkit__intro">I write tests at every level and ship fixes quickly, including over-the-air updates without a store release.</p>
+      <ul class="toolkit__chips">
+        <li class="is-core">Unit testing</li><li class="is-core">Widget testing</li><li class="is-core">Integration testing</li><li>mocktail</li><li>Git</li><li>GitHub</li><li class="is-core">Shorebird (OTA updates)</li>
+      </ul>
+    </div>
+    <div class="toolkit__panel card" role="tabpanel" id="panel-integrations" aria-labelledby="tab-integrations" hidden>
+      <p class="toolkit__intro">Third-party services I've built into real apps.</p>
+      <ul class="toolkit__chips">
+        <li class="is-core">Stripe</li><li>Cloudinary</li><li>Google Maps</li><li>fl_chart</li><li>Flutter Quill</li><li>OpenWeatherMap</li><li>NewsAPI</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="toolkit__other reveal"><strong>Other languages:</strong> Java, JavaScript, C/C++, Python, PHP</p>
+</section>

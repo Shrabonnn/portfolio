@@ -1,0 +1,42 @@
+<!-- ===================== NAVBAR ===================== -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="nav__logo" aria-label="Taufiqul Islam Shrabon, back to top">shrabon<span>.</span></a>
+
+    <nav class="nav__menu" id="nav-menu" aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="#story">The story</a></li>
+        <li><a href="#journey">The journey</a></li>
+        <li><a href="#work">The work</a></li>
+        <li><a href="#toolkit">The toolkit</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li class="nav__cta-item"><a href="#contact" class="nav__cta">Let's talk</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <!-- Theme toggle: the sun turns into a moon -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="sun-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <mask id="moon-mask">
+            <rect x="0" y="0" width="24" height="24" fill="white" />
+            <circle class="sun-moon__cut" cx="24" cy="10" r="6" fill="black" />
+          </mask>
+          <circle class="sun-moon__sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor" />
+          <g class="sun-moon__beams" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </g>
+        </svg>
+      </button>
+
+      <button class="nav__burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <!-- Thin bar that fills as you scroll down the page -->
+  <div class="nav__progress" id="nav-progress" aria-hidden="true"></div>
+</header>

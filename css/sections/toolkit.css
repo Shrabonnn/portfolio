@@ -1,0 +1,36 @@
+/* ===================== CHAPTER 04: THE TOOLKIT ===================== */
+.toolkit__layout { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: start; }
+
+.toolkit__tabs { display: grid; gap: 10px; }
+.toolkit__tab {
+  display: grid; gap: 2px; text-align: left;
+  padding: 18px 20px; border-radius: var(--radius-md);
+  border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.toolkit__tab:hover { border-color: var(--accent); }
+.toolkit__tab[aria-selected="true"] { border: 2px solid var(--accent); background: var(--soft); }
+.toolkit__tab-title { font: 700 1rem var(--font-display); }
+.toolkit__tab-sub { font-size: .85rem; color: var(--muted); }
+
+.toolkit__panel { padding: clamp(20px, 3vw, 32px); animation: panel-in .4s var(--ease); }
+@keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.toolkit__intro { color: var(--muted); margin-bottom: 18px; max-width: 60ch; }
+.toolkit__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.toolkit__chips li {
+  padding: 8px 14px; border-radius: 10px;
+  background: var(--soft); border: 1px solid transparent;
+  font-weight: 600; font-size: .92rem;
+}
+.toolkit__chips li.is-core { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+.toolkit__other { margin-top: 20px; color: var(--muted); }
+.toolkit__other strong { color: var(--ink); }
+
+/* Phones: tabs become a horizontal row you can swipe */
+@media (max-width: 800px) {
+  .toolkit__layout { grid-template-columns: 1fr; }
+  .toolkit__tabs { grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+  .toolkit__tab { scroll-snap-align: start; }
+}
+

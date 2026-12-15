@@ -1,0 +1,36 @@
+/* ===================== CHAPTER 02: THE JOURNEY ===================== */
+.journey__list { display: grid; gap: 16px; }
+
+.journey__item {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 32px;
+  padding: clamp(20px, 3vw, 28px);
+  transition: border-color .3s, transform .3s var(--ease);
+}
+.journey__item:hover { border-color: var(--accent); transform: translateX(4px); }
+.journey__item--now { border: 2px solid var(--accent); }
+
+.journey__period { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.journey__type {
+  display: inline-block; margin-bottom: 8px; padding: 2px 10px; border-radius: 999px;
+  background: var(--soft); color: var(--muted); font-size: .78rem; font-weight: 700;
+}
+.journey__body h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); margin-bottom: 2px; }
+.journey__org { font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.journey__desc { color: var(--muted); max-width: 64ch; }
+
+.journey__cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 24px; padding: 20px 24px; border-radius: var(--radius-lg);
+  border: 1px dashed var(--line);
+}
+.journey__cta p { font: 600 1.1rem var(--font-display); }
+
+@media (max-width: 640px) {
+  .journey__item { grid-template-columns: 1fr; }
+  .journey__item:hover { transform: none; }
+}
+
+/* Bullet points for the latest role */
+.journey__points { display: grid; gap: 8px; margin-top: 4px; color: var(--muted); max-width: 70ch; }
+.journey__points li { position: relative; padding-left: 18px; }
+.journey__points li::before { content: ""; position: absolute; left: 0; top: .65em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
