@@ -23,11 +23,13 @@
 
 .contact__social { display: flex; flex-wrap: wrap; gap: 8px; }
 .contact__social a {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
   border-radius: 999px; background: color-mix(in srgb, var(--bg) 12%, transparent);
   text-decoration: none; font-weight: 600; font-size: .9rem;
 }
 .contact__social a:hover { background: color-mix(in srgb, var(--bg) 22%, transparent); }
+.contact__social svg { flex: none; opacity: .85; }
+.field textarea::placeholder { color: var(--muted); opacity: .8; }
 
 /* Form */
 .contact__form { display: grid; gap: 14px; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); }
@@ -52,8 +54,30 @@
   .contact__box { grid-template-columns: 1fr; }
 }
 
+/* Phones: tighter panel, 2×2 quick-contact buttons, slimmer form */
 @media (max-width: 640px) {
-  .contact__box { padding: 20px 16px; border-radius: 22px; gap: 24px; }
-  .contact__form { padding: 16px; }
-  .contact__lead { margin-bottom: 18px; font-size: 1rem; }
+  .contact { padding-bottom: 56px; }
+  .contact__box { padding: 22px 16px 16px; border-radius: 22px; gap: 20px; }
+  .contact__title { font-size: 1.75rem; margin-bottom: 10px; }
+  .contact__lead { font-size: .95rem; margin-bottom: 18px; }
+
+  /* Email and copy button on one line */
+  .contact__email-row { flex-wrap: nowrap; gap: 10px; margin-bottom: 14px; }
+  .contact__email { font-size: .9rem; min-width: 0; }
+  .contact__copy { flex: none; width: 40px; padding: 0; justify-content: center; }
+  .contact__copy span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Quick-contact buttons in a 2×2 grid */
+  .contact__social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .contact__social a { display: flex; width: 100%; justify-content: center; min-height: 46px; padding: 0 10px; border-radius: 12px; font-size: .85rem; }
+  .contact__social li:first-child, .contact__social li:last-child { grid-column: 1 / -1; }
+
+  .contact__form { padding: 16px; gap: 10px; border-radius: 18px; }
+  .field { gap: 4px; }
+  .field label { font-size: .85rem; }
+  .field input, .field textarea { min-height: 46px; padding: 10px 12px; }
+  .field textarea { height: 112px; }
+  .field__error { min-height: 0; }
+  .field__error:empty { display: none; }
+  .contact__status:empty { display: none; }
 }
